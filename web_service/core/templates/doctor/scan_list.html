@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Assigned Scans{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Assigned Scans</h2>
+    <form method="get" class="d-flex gap-2">
+      <select name="order" class="form-select form-select-sm" onchange="this.form.submit()">
+        <option value="">Sort by...</option>
+        <option value="-submitted_at" {% if request.GET.order == '-submitted_at' %}selected{% endif %}>Newest</option>
+        <option value="submitted_at" {% if request.GET.order == 'submitted_at' %}selected{% endif %}>Oldest</option>
+        <option value="patient__user__last_name" {% if request.GET.order == 'patient__user__last_name' %}selected{% endif %}>Patient Name</option>
+      </select>
+    </form>
+  </div>
+
+  {% include "includes/scan_list.html" with scans=scans %}
+{% endblock %}

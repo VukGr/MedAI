@@ -1,0 +1,33 @@
+
+<div class="accordion-item scan-card">
+  <h2 class="accordion-header" id="heading{{ scan.id }}">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ scan.id }}">
+      Scan #{{ scan.id }} — {{ scan.uploaded_at|date:"M d, Y" }}
+      {% if scan.reviewed %}
+        <span class="badge bg-success ms-3">Reviewed</span>
+      {% else %}
+        <span class="badge bg-warning text-dark ms-3">Pending</span>
+      {% endif %}
+    </button>
+  </h2>
+  <div id="collapse{{ scan.id }}" class="accordion-collapse collapse" data-bs-parent="#scanAccordion">
+    <div class="accordion-body">
+        <div class="row">
+            <div class="col-md-5">
+                <img src="{{ scan.image.url }}" class="img-fluid rounded shadow-sm mb-3" alt="MRI Scan">
+            </div>
+            <div class="col-md-7">
+                <p><strong>Uploaded:</strong> {{ scan.uploaded_at|date:"M d, Y, H:i" }}</p>
+                {% if scan.reviewed %}
+                    <p><strong>Diagnosis:</strong> {{ scan.get_diagnosis_display }}</p>
+                    <p><strong>Doctor Notes:</strong> {{ scan.notes|default:"No notes available." }}</p>
+                {% endif %}
+
+                {% if user.is_doctor %}
+                  {% include 'includes/scan_item_edit.html' %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

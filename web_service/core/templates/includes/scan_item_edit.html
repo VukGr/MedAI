@@ -1,0 +1,20 @@
+<form method="post" action="{% url 'doctor_diagnose_scan' scan.id %}">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label for="diagnosis_{{ scan.id }}" class="form-label">Diagnosis</label>
+    <select id="diagnosis_{{ scan.id }}" name="diagnosis" class="form-select form-select-sm">
+      <option value="">Select...</option>
+      {% for value, label in diagnosis_choices %}
+        <option value="{{ value }}" {% if scan.doctor_diagnosis and scan.doctor_diagnosis.diagnosis == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-2">
+    <label for="notes_{{ scan.id }}" class="form-label">Notes for Patient</label>
+    <textarea id="notes_{{ scan.id }}" name="notes" rows="2" class="form-control">{{ scan.doctor_diagnosis.notes|default:'' }}</textarea>
+  </div>
+  <div>
+    <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    <a href="{% url 'doctor_patient_scan_list' scan.patient.user.id %}" class="btn btn-secondary btn-sm">View scan history</a>
+  </div>
+</form>
